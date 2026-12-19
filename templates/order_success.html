@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Successful - ShopEase</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="home-page">
+
+    <header class="shop-header">
+        <div class="shop-nav">
+            <h1>ShopEase</h1>
+            <nav>
+                <a href="/">Home</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container success-container">
+
+        <div class="success-card">
+
+            <div class="success-icon">✓</div>
+
+            <h1>Thank You for Your Order!</h1>
+            <h2>Order Placed Successfully</h2>
+
+            <p class="success-message">
+                Your order has been received successfully.
+                Thank you for shopping with ShopEase!
+            </p>
+
+            <div class="order-details">
+
+                <h3>Customer Details</h3>
+
+                <div class="detail-row">
+                    <strong>Name:</strong>
+                    <span>{{ customer.name }}</span>
+                </div>
+
+                <div class="detail-row">
+                    <strong>Email:</strong>
+                    <span>{{ customer.email }}</span>
+                </div>
+
+                <div class="detail-row">
+                    <strong>Phone:</strong>
+                    <span>{{ customer.phone }}</span>
+                </div>
+
+                <div class="detail-row">
+                    <strong>Delivery Address:</strong>
+                    <span>{{ customer.address }}</span>
+                </div>
+
+                <div class="detail-row">
+                    <strong>Payment Method:</strong>
+                    <span>{{ customer.payment }}</span>
+                </div>
+
+                <div class="order-total">
+                    <strong>Total Amount</strong>
+                    <span>₹{{ "%.2f"|format(total) }}</span>
+                </div>
+
+            </div>
+
+            <a href="/" class="checkout-button">
+                Continue Shopping
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 ShopEase. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

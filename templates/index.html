@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase | Online Shopping</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="home-page">
+
+    <!-- HEADER -->
+    <header class="shop-header">
+        <a href="/" class="brand">
+            <span>Shop</span>Ease
+            <small>Shopping made easy</small>
+        </a>
+
+        <nav class="shop-nav">
+            <a href="/">Home</a>
+
+            {% if logged_in %}
+                <span class="welcome-text">Welcome!</span>
+                <a href="/logout">Logout</a>
+            {% else %}
+                <a href="/register">Register</a>
+                <a href="/login">Login</a>
+            {% endif %}
+
+            <a href="{{ url_for('cart') }}" class="nav-cart">
+                🛒 My Cart
+            </a>
+        </nav>
+    </header>
+
+    <main>
+
+        {% if message %}
+            <p class="message">{{ message }}</p>
+        {% endif %}
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-tag">WELCOME TO SHOPEASE</span>
+                <h2>Everything You Need,<br>All in One Place!</h2>
+                <p>Discover amazing products at exciting prices.</p>
+                <a href="#products" class="shop-button">
+                    Explore Products →
+                </a>
+            </div>
+
+            <div class="hero-decoration">
+                <span>🛍️</span>
+                <span>🎧</span>
+                <span>💻</span>
+                <span>📱</span>
+            </div>
+        </section>
+
+        <!-- BENEFITS SECTION -->
+        <section class="benefits">
+
+            <div class="benefit-item">
+                <span>🚚</span>
+                <div>
+                    <strong>Easy Shopping</strong>
+                    <small>Shop from anywhere</small>
+                </div>
+            </div>
+
+            <div class="benefit-item">
+                <span>💰</span>
+                <div>
+                    <strong>Great Prices</strong>
+                    <small>Value for your money</small>
+                </div>
+            </div>
+
+            <div class="benefit-item">
+                <span>🔒</span>
+                <div>
+                    <strong>Secure Account</strong>
+                    <small>Protected login</small>
+                </div>
+            </div>
+
+            <div class="benefit-item">
+                <span>📦</span>
+                <div>
+                    <strong>Easy Ordering</strong>
+                    <small>Simple checkout</small>
+                </div>
+            </div>
+
+        </section>
+
+        <div class="container">
+
+            <!-- SEARCH SECTION -->
+            <section class="search-section">
+                <h2>Find What You Love</h2>
+                <p>Search for your favourite products</p>
+
+                <form action="/search" method="GET">
+                    <input
+                        type="text"
+                        name="q"
+                        placeholder="Search laptops, headphones, mobiles..."
+                        value="{{ search_query|default('') }}"
+                    >
+                    <button type="submit">Search</button>
+                </form>
+
+                {% if search_done|default(false) %}
+                    {% if products %}
+                        <p class="search-result">
+                            Search results for "{{ search_query }}"
+                        </p>
+                    {% else %}
+                        <p class="search-result">No products found!</p>
+                    {% endif %}
+
+                    <a href="/" class="show-all-link">
+                        Show All Products
+                    </a>
+                {% endif %}
+            </section>
+
+            <!-- CATEGORY SECTION -->
+            <section class="category-section">
+                <h2>Shop by Category</h2>
+
+                <div class="category-buttons">
+
+                    <a href="/"
+                       class="{% if not selected_category|default('') %}active-category{% endif %}">
+                        All Products
+                    </a>
+
+                    <a href="/?category=Electronics"
+                       class="{% if selected_category|default('') == 'Electronics' %}active-category{% endif %}">
+                        💻 Electronics
+                    </a>
+
+                    <a href="/?category=Fashion"
+                       class="{% if selected_category|default('') == 'Fashion' %}active-category{% endif %}">
+                        👕 Fashion
+                    </a>
+
+                    <a href="/?category=Home"
+                       class="{% if selected_category|default('') == 'Home' %}active-category{% endif %}">
+                        🏠 Home
+                    </a>
+
+                </div>
+            </section>
+
+            <!-- PRODUCTS SECTION -->
+            <section id="products" class="products-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">OUR COLLECTION</span>
+
+                        <h2>
+                            {% if selected_category|default('') %}
+                                {{ selected_category }} Products
+                            {% else %}
+                                Explore Our Products
+                            {% endif %}
+                        </h2>
+
+                        <p>Choose your favourite product and start shopping.</p>
+                    </div>
+                </div>
+
+                <div class="product-grid">
+
+                    {% for product in products %}
+
+                        <div class="product-card">
+
+                            <!-- PRODUCT IMAGE -->
+                            <a class="product-image"
+                               href="{{ url_for('product_detail', product_id=product.id) }}">
+
+                                {% if product.name == "Laptop" %}
+                                    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=600&q=80"
+                                         alt="Laptop">
+
+                                {% elif product.name == "Headphones" %}
+                                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80"
+                                         alt="Headphones">
+
+                                {% elif product.name == "Mobile Phone" %}
+                                    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80"
+                                         alt="Mobile Phone">
+
+                                {% elif product.name == "Smart Watch" %}
+                                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80"
+                                         alt="Smart Watch">
+
+                                {% elif product.name == "Running Shoes" %}
+                                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80"
+                                         alt="Running Shoes">
+
+                                {% elif product.name == "T-Shirt" %}
+                                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80"
+                                         alt="T-Shirt">
+
+                                {% elif product.name == "Wrist Watch" %}
+                                    <img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=600&q=80"
+                                         alt="Wrist Watch">
+
+                                {% elif product.name == "Smart Lamp" %}
+                                    <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=80"
+                                         alt="Smart Lamp">
+
+                                {% elif product.name == "Office Chair" %}
+                                    <img src="https://images.unsplash.com/photo-1505797149-43b0069ec26b?auto=format&fit=crop&w=600&q=80"
+                                         alt="Office Chair">
+
+                                {% else %}
+                                    <img src="https://placehold.co/600x400?text=Product"
+                                         alt="{{ product.name }}">
+                                {% endif %}
+
+                            </a>
+
+                            <!-- PRODUCT INFORMATION -->
+                            <div class="product-card-content">
+
+                                <span class="product-badge">
+                                    {{ product.category }}
+                                </span>
+
+                                <h3>
+                                    <a href="{{ url_for('product_detail', product_id=product.id) }}">
+                                        {{ product.name }}
+                                    </a>
+                                </h3>
+
+                                <p class="price">
+                                    ₹{{ product.price }}
+                                </p>
+
+                                <a class="add-cart-button"
+                                   href="{{ url_for('add_to_cart', product_id=product.id) }}">
+                                    🛒 Add to Cart
+                                </a>
+
+                                <a class="details-link"
+                                   href="{{ url_for('product_detail', product_id=product.id) }}">
+                                    View Details
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="no-products">
+                            <h3>No products available</h3>
+                            <p>Please try another category or search.</p>
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="shop-footer">
+        <h2>ShopEase</h2>
+        <p>Your trusted online shopping destination.</p>
+        <p>© 2026 ShopEase. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
